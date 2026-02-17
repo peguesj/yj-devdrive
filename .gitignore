@@ -33,3 +33,7 @@ node_modules/
 
 # Build artifacts
 *.sparseimage
+
+# Swift build artifacts
+swift_app/.build/
+

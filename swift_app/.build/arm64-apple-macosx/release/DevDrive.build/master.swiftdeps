@@ -1,0 +1,14 @@
+version: "Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)"
+options: "56e0e7c46c3d5be6348528b6c8a7758f86e5c4faabe2592a052ef0d4a3d832bb"
+build_start_time: [1771355003, 610710000]
+build_end_time: [1771355040, 667663000]
+inputs:
+  ? "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/DerivedSources/resource_bundle_accessor.swift"
+  : [1771355003, 372129962]
+  "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/AppIconGenerator.swift": [1771354321, 15524448]
+  "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ConfigStore.swift": [1771354266, 284131995]
+  "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/DevDriveApp.swift": [1771354246, 592009559]
+  "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/LaunchAgentManager.swift": [1771354299, 102958427]
+  "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/MenuBarView.swift": [1771354278, 76581140]
+  "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/SettingsView.swift": [1771354292, 192477450]
+  "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ShellBridge.swift": [1771354254, 822370052]

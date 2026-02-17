@@ -1,0 +1,352 @@
+{
+  "builtTestProducts" : [
+
+  ],
+  "copyCommands" : {
+    "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive_DevDrive.bundle/Assets.xcassets" : {
+      "inputs" : [
+        {
+          "kind" : "directory",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/Assets.xcassets"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "directory",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive_DevDrive.bundle/Assets.xcassets"
+        }
+      ]
+    }
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.DevDrive-arm64-apple-macosx15.0-release.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/sources",
+      "importPath" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/AppIconGenerator.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ConfigStore.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/DevDriveApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/LaunchAgentManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/MenuBarView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/SettingsView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ShellBridge.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/DerivedSources/resource_bundle_accessor.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<DevDrive-arm64-apple-macosx15.0-release.module-resources>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "DevDrive",
+      "moduleOutputPath" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/Modules/DevDrive.swiftmodule",
+      "objects" : [
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/AppIconGenerator.swift.o",
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/ConfigStore.swift.o",
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/DevDriveApp.swift.o",
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/LaunchAgentManager.swift.o",
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/MenuBarView.swift.o",
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/SettingsView.swift.o",
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/ShellBridge.swift.o",
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/resource_bundle_accessor.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-O",
+        "-j12",
+        "-DSWIFT_PACKAGE",
+        "-module-cache-path",
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "DevDrive_main",
+        "-swift-version",
+        "5",
+        "-F",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "swift_app"
+      ],
+      "outputFileMapPath" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/AppIconGenerator.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/ConfigStore.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/DevDriveApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/LaunchAgentManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/MenuBarView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/SettingsView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/ShellBridge.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/resource_bundle_accessor.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/Modules/DevDrive.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/AppIconGenerator.swift",
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ConfigStore.swift",
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/DevDriveApp.swift",
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/LaunchAgentManager.swift",
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/MenuBarView.swift",
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/SettingsView.swift",
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ShellBridge.swift",
+        "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/DerivedSources/resource_bundle_accessor.swift"
+      ],
+      "tempsPath" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build",
+      "wholeModuleOptimization" : true
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "DevDrive" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "DevDrive",
+      "-package-name",
+      "swift_app",
+      "-whole-module-optimization",
+      "-num-threads",
+      "12",
+      "-c",
+      "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/AppIconGenerator.swift",
+      "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ConfigStore.swift",
+      "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/DevDriveApp.swift",
+      "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/LaunchAgentManager.swift",
+      "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/MenuBarView.swift",
+      "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/SettingsView.swift",
+      "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ShellBridge.swift",
+      "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/DerivedSources/resource_bundle_accessor.swift",
+      "-I",
+      "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-O",
+      "-j12",
+      "-DSWIFT_PACKAGE",
+      "-module-cache-path",
+      "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "DevDrive_main",
+      "-swift-version",
+      "5",
+      "-F",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "swift_app",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "DevDrive" : [
+
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+
+  },
+  "traitConfiguration" : {
+    "enableAllTraits" : false
+  },
+  "writeCommands" : {
+    "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/AppIconGenerator.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ConfigStore.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/DevDriveApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/LaunchAgentManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/MenuBarView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/SettingsView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ShellBridge.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/DerivedSources/resource_bundle_accessor.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/sources"
+    },
+    "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/AppIconGenerator.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/ConfigStore.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/DevDriveApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/LaunchAgentManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/MenuBarView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/SettingsView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/ShellBridge.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/resource_bundle_accessor.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.product/Objects.LinkFileList"
+    },
+    "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt"
+    }
+  }
+}

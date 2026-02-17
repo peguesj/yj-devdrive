@@ -3,85 +3,70 @@ client:
   file-system: device-agnostic
 tools: {}
 targets:
-  "DevDrive-arm64-apple-macosx15.0-debug.exe": ["<DevDrive-arm64-apple-macosx15.0-debug.exe>"]
-  "DevDrive-arm64-apple-macosx15.0-debug.module": ["<DevDrive-arm64-apple-macosx15.0-debug.module>"]
+  "DevDrive-arm64-apple-macosx15.0-release.exe": ["<DevDrive-arm64-apple-macosx15.0-release.exe>"]
+  "DevDrive-arm64-apple-macosx15.0-release.module": ["<DevDrive-arm64-apple-macosx15.0-release.module>"]
   "PackageStructure": ["<PackageStructure>"]
-  "main": ["<DevDrive-arm64-apple-macosx15.0-debug.exe>","<DevDrive-arm64-apple-macosx15.0-debug.module>"]
-  "test": ["<DevDrive-arm64-apple-macosx15.0-debug.exe>","<DevDrive-arm64-apple-macosx15.0-debug.module>"]
+  "main": ["<DevDrive-arm64-apple-macosx15.0-release.exe>","<DevDrive-arm64-apple-macosx15.0-release.module>"]
+  "test": ["<DevDrive-arm64-apple-macosx15.0-release.exe>","<DevDrive-arm64-apple-macosx15.0-release.module>"]
 default: "main"
 nodes:
   "/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/":
     is-directory-structure: true
     content-exclusion-patterns: [".git",".build"]
-  "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive":
-    is-mutated: true
 commands:
-  "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive-entitlement.plist":
+  "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/sources":
     tool: write-auxiliary-file
-    inputs: ["<entitlement-plist>","<com.apple.security.get-task-allow>"]
-    outputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive-entitlement.plist"]
-    description: "Write auxiliary file /Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive-entitlement.plist"
+    inputs: ["<sources-file-list>","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/AppIconGenerator.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ConfigStore.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/DevDriveApp.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/LaunchAgentManager.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/MenuBarView.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/SettingsView.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ShellBridge.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/DerivedSources/resource_bundle_accessor.swift"]
+    outputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/sources"]
+    description: "Write auxiliary file /Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/sources"
 
-  "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/sources":
+  "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.product/Objects.LinkFileList":
     tool: write-auxiliary-file
-    inputs: ["<sources-file-list>","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/AppIconGenerator.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ConfigStore.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/DevDriveApp.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/LaunchAgentManager.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/MenuBarView.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/SettingsView.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ShellBridge.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/DerivedSources/resource_bundle_accessor.swift"]
-    outputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/sources"]
-    description: "Write auxiliary file /Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/sources"
+    inputs: ["<link-file-list>","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/AppIconGenerator.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/ConfigStore.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/DevDriveApp.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/LaunchAgentManager.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/MenuBarView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/SettingsView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/ShellBridge.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/resource_bundle_accessor.swift.o"]
+    outputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.product/Objects.LinkFileList"
 
-  "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.product/Objects.LinkFileList":
-    tool: write-auxiliary-file
-    inputs: ["<link-file-list>","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/AppIconGenerator.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/ConfigStore.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/DevDriveApp.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/LaunchAgentManager.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/MenuBarView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/SettingsView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/ShellBridge.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/resource_bundle_accessor.swift.o"]
-    outputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.product/Objects.LinkFileList"]
-    description: "Write auxiliary file /Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.product/Objects.LinkFileList"
-
-  "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive_DevDrive.bundle/Assets.xcassets":
+  "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive_DevDrive.bundle/Assets.xcassets":
     tool: copy-tool
     inputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/Assets.xcassets/"]
-    outputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive_DevDrive.bundle/Assets.xcassets/"]
+    outputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive_DevDrive.bundle/Assets.xcassets/"]
     description: "Copying /Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/Assets.xcassets"
 
-  "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt":
+  "/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt":
     tool: write-auxiliary-file
     inputs: ["<swift-get-version>","/Library/Developer/CommandLineTools/usr/bin/swiftc"]
-    outputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"]
+    outputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt"]
     always-out-of-date: "true"
-    description: "Write auxiliary file /Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+    description: "Write auxiliary file /Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt"
 
-  "<DevDrive-arm64-apple-macosx15.0-debug.exe>":
+  "<DevDrive-arm64-apple-macosx15.0-release.exe>":
     tool: phony
-    inputs: ["<DevDrive-arm64-apple-macosx15.0-debug.exe-CodeSigning>"]
-    outputs: ["<DevDrive-arm64-apple-macosx15.0-debug.exe>"]
+    inputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive"]
+    outputs: ["<DevDrive-arm64-apple-macosx15.0-release.exe>"]
 
-  "<DevDrive-arm64-apple-macosx15.0-debug.module>":
+  "<DevDrive-arm64-apple-macosx15.0-release.module>":
     tool: phony
-    inputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/AppIconGenerator.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/ConfigStore.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/DevDriveApp.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/LaunchAgentManager.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/MenuBarView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/SettingsView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/ShellBridge.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/resource_bundle_accessor.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/Modules/DevDrive.swiftmodule"]
-    outputs: ["<DevDrive-arm64-apple-macosx15.0-debug.module>"]
+    inputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/AppIconGenerator.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/ConfigStore.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/DevDriveApp.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/LaunchAgentManager.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/MenuBarView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/SettingsView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/ShellBridge.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/resource_bundle_accessor.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/Modules/DevDrive.swiftmodule"]
+    outputs: ["<DevDrive-arm64-apple-macosx15.0-release.module>"]
 
-  "C.DevDrive-arm64-apple-macosx15.0-debug.exe":
+  "C.DevDrive-arm64-apple-macosx15.0-release.exe":
     tool: shell
-    inputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/AppIconGenerator.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/ConfigStore.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/DevDriveApp.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/LaunchAgentManager.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/MenuBarView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/SettingsView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/ShellBridge.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/resource_bundle_accessor.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.product/Objects.LinkFileList"]
-    outputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive"]
-    description: "Linking ./.build/arm64-apple-macosx/debug/DevDrive"
-    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-L","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug","-o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive","-module-name","DevDrive","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-alias","-Xlinker","_DevDrive_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.product/Objects.LinkFileList","-target","arm64-apple-macosx14.0","-Xlinker","-add_ast_path","-Xlinker","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/Modules/DevDrive.swiftmodule","-F","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xlinker","-rpath","-Xlinker","/Library/Developer/CommandLineTools/Library/Developer/Frameworks"]
+    inputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/AppIconGenerator.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/ConfigStore.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/DevDriveApp.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/LaunchAgentManager.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/MenuBarView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/SettingsView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/ShellBridge.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/resource_bundle_accessor.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.product/Objects.LinkFileList"]
+    outputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive"]
+    description: "Linking ./.build/arm64-apple-macosx/release/DevDrive"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-L","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release","-o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive","-module-name","DevDrive","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-dead_strip","-Xlinker","-alias","-Xlinker","_DevDrive_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.product/Objects.LinkFileList","-target","arm64-apple-macosx14.0","-F","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xlinker","-rpath","-Xlinker","/Library/Developer/CommandLineTools/Library/Developer/Frameworks"]
 
-  "C.DevDrive-arm64-apple-macosx15.0-debug.exe-entitlements":
+  "C.DevDrive-arm64-apple-macosx15.0-release.module":
     tool: shell
-    inputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive-entitlement.plist"]
-    outputs: ["<DevDrive-arm64-apple-macosx15.0-debug.exe-CodeSigning>"]
-    description: "Applying debug entitlements to ./.build/arm64-apple-macosx/debug/DevDrive"
-    args: ["codesign","--force","--sign","-","--entitlements","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive-entitlement.plist","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive"]
-
-  "C.DevDrive-arm64-apple-macosx15.0-debug.module":
-    tool: shell
-    inputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/AppIconGenerator.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ConfigStore.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/DevDriveApp.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/LaunchAgentManager.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/MenuBarView.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/SettingsView.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ShellBridge.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/DerivedSources/resource_bundle_accessor.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","<DevDrive-arm64-apple-macosx15.0-debug.module-resources>","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/sources"]
-    outputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/AppIconGenerator.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/ConfigStore.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/DevDriveApp.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/LaunchAgentManager.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/MenuBarView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/SettingsView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/ShellBridge.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/resource_bundle_accessor.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/Modules/DevDrive.swiftmodule"]
+    inputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/AppIconGenerator.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ConfigStore.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/DevDriveApp.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/LaunchAgentManager.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/MenuBarView.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/SettingsView.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/Sources/DevDrive/ShellBridge.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/DerivedSources/resource_bundle_accessor.swift","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt","<DevDrive-arm64-apple-macosx15.0-release.module-resources>","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/sources"]
+    outputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/AppIconGenerator.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/ConfigStore.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/DevDriveApp.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/LaunchAgentManager.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/MenuBarView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/SettingsView.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/ShellBridge.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/resource_bundle_accessor.swift.o","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/Modules/DevDrive.swiftmodule"]
     description: "Compiling Swift Module 'DevDrive' (8 sources)"
-    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","DevDrive","-emit-dependencies","-emit-module","-emit-module-path","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/Modules/DevDrive.swiftmodule","-output-file-map","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/output-file-map.json","-incremental","-c","@/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive.build/sources","-I","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx14.0","-enable-batch-mode","-index-store-path","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-j12","-DSWIFT_PACKAGE","-DDEBUG","-module-cache-path","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","DevDrive_main","-swift-version","5","-F","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","swift_app"]
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","DevDrive","-emit-dependencies","-emit-module","-emit-module-path","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/Modules/DevDrive.swiftmodule","-output-file-map","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/output-file-map.json","-whole-module-optimization","-num-threads","12","-c","@/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive.build/sources","-I","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/Modules","-target","arm64-apple-macosx14.0","-O","-j12","-DSWIFT_PACKAGE","-module-cache-path","/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","DevDrive_main","-swift-version","5","-F","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","swift_app"]
 
-  "DevDrive-arm64-apple-macosx15.0-debug.module-resources":
+  "DevDrive-arm64-apple-macosx15.0-release.module-resources":
     tool: phony
-    inputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/debug/DevDrive_DevDrive.bundle/Assets.xcassets/"]
-    outputs: ["<DevDrive-arm64-apple-macosx15.0-debug.module-resources>"]
+    inputs: ["/Users/jeremiah/tools/yj-devdrive/swift_app/.build/arm64-apple-macosx/release/DevDrive_DevDrive.bundle/Assets.xcassets/"]
+    outputs: ["<DevDrive-arm64-apple-macosx15.0-release.module-resources>"]
 
   "PackageStructure":
     tool: package-structure-tool
