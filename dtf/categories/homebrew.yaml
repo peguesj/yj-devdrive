@@ -1,0 +1,13 @@
+name: "Homebrew"
+description: "Homebrew package downloads and outdated formula caches"
+severity: "safe"
+requires: ["brew"]
+tags: ["system"]
+enabled: true
+paths:
+  - pattern: "~/Library/Caches/Homebrew"
+    description: "Homebrew downloaded bottles and source tarballs"
+commands:
+  - command: "brew cleanup --prune=all -s"
+    check_command: "command -v brew"
+    description: "Remove outdated downloads, old versions, and stale lock files"

@@ -1,0 +1,22 @@
+name: "Electron Apps"
+description: "Caches for Electron-based desktop applications (Slack, Discord, Teams, etc.)"
+severity: "safe"
+tags: ["app"]
+enabled: true
+paths:
+  - pattern: "~/Library/Caches/com.tinyspeck.slackmacgap"
+    description: "Slack desktop cache (often 300-400MB)"
+  - pattern: "~/Library/Caches/com.hnc.Discord"
+    description: "Discord desktop cache"
+  - pattern: "~/Library/Caches/com.microsoft.teams2"
+    description: "Microsoft Teams desktop cache"
+  - pattern: "~/Library/Caches/notion.id"
+    description: "Notion desktop cache"
+  - pattern: "~/Library/Caches/notion.id.ShipIt"
+    description: "Notion auto-update staging cache"
+  - pattern: "~/Library/Caches/com.figma.Desktop"
+    description: "Figma desktop cache"
+  - pattern: "~/Library/Caches/md.obsidian"
+    description: "Obsidian desktop cache"
+  - pattern: "~/Library/Caches/@lineardesktop-updater"
+    description: "Linear desktop auto-update cache"

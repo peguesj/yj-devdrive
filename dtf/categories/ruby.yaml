@@ -1,0 +1,19 @@
+name: "Ruby"
+description: "Ruby gem caches, Bundler cache, and CocoaPods dependencies"
+severity: "cautious"
+requires: ["ruby"]
+tags: ["dev"]
+enabled: true
+paths:
+  - pattern: "~/.bundle/cache"
+    description: "Bundler downloaded gem cache"
+  - pattern: "~/.gem"
+    description: "RubyGems install cache"
+  - pattern: "**/Pods"
+    description: "CocoaPods installed pod directories"
+  - pattern: "**/Podfile.lock"
+    description: "CocoaPods resolved dependency lock files"
+commands:
+  - command: "bundle clean --force"
+    check_command: "command -v bundle"
+    description: "Remove unused gems from Bundler cache"

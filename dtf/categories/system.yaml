@@ -1,0 +1,24 @@
+name: "System"
+description: "macOS system caches, .DS_Store, font caches, and saved application state"
+severity: "safe"
+tags: ["system"]
+enabled: true
+paths:
+  - pattern: "**/.DS_Store"
+    description: "macOS Finder metadata files"
+  - pattern: "~/Library/Caches/com.apple.FontRegistry"
+    description: "macOS font registry cache"
+  - pattern: "~/Library/Caches/com.apple.cups"
+    description: "CUPS printing system cache"
+  - pattern: "~/Library/Saved Application State"
+    description: "macOS saved window positions and state for apps"
+  - pattern: "/tmp/pip-*"
+    description: "Temporary pip build directories"
+  - pattern: "/tmp/npm-*"
+    description: "Temporary npm staging directories"
+  - pattern: "/tmp/yarn-*"
+    description: "Temporary Yarn staging directories"
+commands:
+  - command: "brew cleanup --prune=all"
+    check_command: "command -v brew"
+    description: "Remove outdated Homebrew downloads and old formula versions"

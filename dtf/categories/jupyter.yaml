@@ -1,0 +1,12 @@
+name: "Jupyter"
+description: "Jupyter notebook checkpoints, runtime files, and data directories"
+severity: "safe"
+tags: ["dev"]
+enabled: true
+paths:
+  - pattern: "**/.ipynb_checkpoints"
+    description: "Jupyter notebook auto-save checkpoint directories"
+  - pattern: "~/.local/share/jupyter"
+    description: "Jupyter runtime data (kernelspecs, nbextensions)"
+  - pattern: "~/Library/Jupyter"
+    description: "Jupyter data directory (macOS)"

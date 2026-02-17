@@ -1,0 +1,15 @@
+name: "CocoaPods"
+description: "CocoaPods dependency cache and downloaded pod specs"
+severity: "cautious"
+requires: ["pod"]
+tags: ["build"]
+enabled: true
+paths:
+  - pattern: "**/Pods"
+    description: "CocoaPods installed dependencies in project directories"
+  - pattern: "~/Library/Caches/CocoaPods"
+    description: "CocoaPods spec repo and download cache"
+commands:
+  - command: "pod cache clean --all"
+    check_command: "command -v pod"
+    description: "Remove all cached CocoaPods pod archives"

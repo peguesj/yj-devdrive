@@ -1,0 +1,14 @@
+name: "Xcode"
+description: "Xcode derived data, simulator runtimes, caches, and archives"
+severity: "cautious"
+tags: ["build"]
+enabled: true
+paths:
+  - pattern: "~/Library/Developer/Xcode/DerivedData"
+    description: "Xcode build products and index data"
+  - pattern: "~/Library/Developer/CoreSimulator"
+    description: "iOS/watchOS/tvOS simulator runtimes and device data"
+  - pattern: "~/Library/Caches/com.apple.dt.Xcode"
+    description: "Xcode internal caches"
+  - pattern: "~/Library/Developer/Xcode/Archives"
+    description: "Xcode archived builds for distribution"

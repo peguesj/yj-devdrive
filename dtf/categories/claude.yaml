@@ -1,0 +1,16 @@
+name: "Claude"
+description: "Claude Code paste-cache, hook caches, vectors, reports, and application logs"
+severity: "safe"
+tags: ["dev", "ai"]
+enabled: true
+paths:
+  - pattern: "~/.claude/paste-cache"
+    description: "Claude Code paste content cache"
+  - pattern: "~/.claude/hooks/cache"
+    description: "Claude Code hook execution cache"
+  - pattern: "~/.claude/hooks/vectors"
+    description: "Claude Code hook vector embeddings"
+  - pattern: "~/.claude/hooks/reports"
+    description: "Claude Code hook generated reports"
+  - pattern: "~/Library/Logs/Claude"
+    description: "Claude desktop application logs"

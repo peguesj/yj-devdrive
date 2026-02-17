@@ -1,0 +1,20 @@
+name: "AI & ML"
+description: "Ollama models, HuggingFace cache, PyTorch hub, LM Studio, and OpenAI caches"
+severity: "cautious"
+tags: ["ai"]
+enabled: true
+paths:
+  - pattern: "~/.ollama/models"
+    description: "Ollama downloaded model weights"
+  - pattern: "~/Library/Caches/ollama"
+    description: "Ollama application cache (macOS)"
+  - pattern: "~/.cache/huggingface"
+    description: "HuggingFace model and dataset cache"
+  - pattern: "~/.cache/torch"
+    description: "PyTorch hub downloaded model cache"
+  - pattern: "~/Library/Caches/lm-studio"
+    description: "LM Studio model and application cache"
+  - pattern: "~/Library/Caches/com.openai.atlas"
+    description: "OpenAI Atlas desktop cache"
+  - pattern: "~/Library/Caches/com.openai.chat"
+    description: "ChatGPT desktop application cache"

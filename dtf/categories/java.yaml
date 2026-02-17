@@ -1,0 +1,19 @@
+name: "Java/JVM"
+description: "Maven repository, Gradle caches, and Android build caches"
+severity: "cautious"
+requires: ["java"]
+tags: ["dev"]
+enabled: true
+paths:
+  - pattern: "~/.m2/repository"
+    description: "Maven local repository (downloaded artifacts)"
+  - pattern: "~/.gradle/caches"
+    description: "Gradle dependency and build caches"
+  - pattern: "~/.gradle/wrapper"
+    description: "Gradle wrapper distribution downloads"
+  - pattern: "~/.android/cache"
+    description: "Android SDK cache"
+  - pattern: "~/.android/build-cache"
+    description: "Android build cache"
+  - pattern: "**/.gradle"
+    description: "Per-project Gradle cache directories"

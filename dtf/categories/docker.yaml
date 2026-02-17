@@ -1,0 +1,11 @@
+name: "Docker"
+description: "Docker images, containers, volumes, and build cache (command-only cleanup)"
+severity: "dangerous"
+requires: ["docker"]
+tags: ["container"]
+enabled: true
+paths: []
+commands:
+  - command: "docker system prune -af --volumes"
+    check_command: "docker info"
+    description: "Remove all unused images, containers, networks, volumes, and build cache"

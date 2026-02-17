@@ -1,0 +1,20 @@
+name: "Logs"
+description: "Application and system log directories (Adobe, Claude, Citrix, CreativeCloud, etc.)"
+severity: "safe"
+tags: ["system"]
+enabled: true
+paths:
+  - pattern: "~/Library/Logs/Adobe"
+    description: "Adobe Creative Suite application logs"
+  - pattern: "~/Library/Logs/Claude"
+    description: "Claude desktop application logs"
+  - pattern: "~/Library/Logs/Citrix Workspace"
+    description: "Citrix Workspace client logs"
+  - pattern: "~/Library/Logs/CreativeCloud"
+    description: "Adobe Creative Cloud manager logs"
+  - pattern: "~/Library/Logs/ai.limitless.desktop"
+    description: "Limitless AI desktop application logs"
+  - pattern: "~/Library/Logs/DiagnosticReports"
+    description: "macOS diagnostic and crash reports"
+  - pattern: "/var/log/asl"
+    description: "Apple System Log archive files"

@@ -1,0 +1,28 @@
+name: "Elixir/Phoenix"
+description: "Elixir, Phoenix, and Erlang build artifacts and tool caches"
+severity: "cautious"
+requires: ["elixir"]
+tags: ["dev"]
+enabled: true
+paths:
+  - pattern: "**/_build"
+    description: "Mix compilation output directories"
+  - pattern: "**/deps"
+    description: "Mix dependency directories"
+  - pattern: "**/.elixir_ls"
+    description: "ElixirLS language server cache"
+  - pattern: "**/erl_crash.dump"
+    description: "Erlang VM crash dump files"
+  - pattern: "**/.fetch"
+    description: "Hex package fetch markers"
+  - pattern: "~/.hex"
+    description: "Hex package manager global cache"
+  - pattern: "~/.mix"
+    description: "Mix archives and escripts"
+commands:
+  - command: "mix deps.clean --all"
+    check_command: "command -v mix"
+    description: "Remove all fetched dependencies"
+  - command: "mix clean"
+    check_command: "command -v mix"
+    description: "Remove compiled application files"

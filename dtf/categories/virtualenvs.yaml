@@ -1,0 +1,25 @@
+name: "Virtual Environments"
+description: "Conda package caches, Poetry caches, and Python .venv directories"
+severity: "cautious"
+tags: ["dev"]
+enabled: true
+paths:
+  - pattern: "~/.conda/pkgs"
+    description: "Conda package tarballs and extracted packages"
+  - pattern: "~/anaconda3/pkgs"
+    description: "Anaconda distribution package cache"
+  - pattern: "~/miniconda3/pkgs"
+    description: "Miniconda distribution package cache"
+  - pattern: "~/Library/Caches/pypoetry"
+    description: "Poetry package cache (macOS)"
+  - pattern: "~/.cache/pypoetry"
+    description: "Poetry package cache (Linux/generic)"
+  - pattern: "**/.venv"
+    description: "Python virtual environment directories"
+commands:
+  - command: "conda clean --all --yes"
+    check_command: "command -v conda"
+    description: "Remove conda package tarballs, unused packages, and cache"
+  - command: "poetry cache clear --all pypi"
+    check_command: "command -v poetry"
+    description: "Clear Poetry's PyPI package cache"

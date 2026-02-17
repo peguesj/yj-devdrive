@@ -1,0 +1,22 @@
+name: "Build Tools"
+description: "Build tool caches for Puppeteer, Playwright, Prisma, Turbo, Next.js, Electron, and TypeScript"
+severity: "cautious"
+tags: ["build"]
+enabled: true
+paths:
+  - pattern: "~/.cache/puppeteer"
+    description: "Puppeteer downloaded browser binaries"
+  - pattern: "~/Library/Caches/ms-playwright"
+    description: "Playwright browser binaries (macOS)"
+  - pattern: "~/Library/Caches/ms-playwright-go"
+    description: "Playwright Go browser binaries (macOS)"
+  - pattern: "~/.cache/prisma"
+    description: "Prisma query engine binaries"
+  - pattern: "~/Library/Caches/turbo"
+    description: "Turborepo remote cache artifacts"
+  - pattern: "~/.next/cache"
+    description: "Next.js persistent build cache"
+  - pattern: "~/Library/Caches/electron"
+    description: "Electron prebuilt binary downloads"
+  - pattern: "~/Library/Caches/typescript"
+    description: "TypeScript compilation cache"

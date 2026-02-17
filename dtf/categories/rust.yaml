@@ -1,0 +1,19 @@
+name: "Rust/Cargo"
+description: "Rust compilation artifacts and Cargo registry caches"
+severity: "cautious"
+requires: ["rust"]
+tags: ["dev"]
+enabled: true
+paths:
+  - pattern: "~/.cargo/registry/cache"
+    description: "Cargo registry downloaded crate archives"
+  - pattern: "~/.cargo/registry/index"
+    description: "Cargo registry index (crate metadata)"
+  - pattern: "~/.cargo/git"
+    description: "Cargo git dependency checkouts"
+  - pattern: "**/target"
+    description: "Rust compilation output directories"
+commands:
+  - command: "cargo clean"
+    check_command: "command -v cargo"
+    description: "Remove target directory for the current project"

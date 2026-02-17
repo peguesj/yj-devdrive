@@ -1,0 +1,16 @@
+name: "Language Servers"
+description: "Language server protocol caches for rust-analyzer, TypeScript, ElixirLS, and gopls"
+severity: "safe"
+tags: ["dev"]
+enabled: true
+paths:
+  - pattern: "~/.cache/rust-analyzer"
+    description: "rust-analyzer analysis and index cache"
+  - pattern: "~/Library/Caches/typescript"
+    description: "TypeScript language server cache (macOS)"
+  - pattern: "~/.cache/typescript"
+    description: "TypeScript language server cache (Linux/generic)"
+  - pattern: "**/.elixir_ls"
+    description: "ElixirLS per-project language server cache"
+  - pattern: "~/.cache/gopls"
+    description: "gopls Go language server cache"

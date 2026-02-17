@@ -1,0 +1,14 @@
+name: "MCP Tools"
+description: "Browser binaries and caches for MCP-based tools (Puppeteer, Playwright, Chrome DevTools)"
+severity: "cautious"
+tags: ["build"]
+enabled: true
+paths:
+  - pattern: "~/.cache/puppeteer"
+    description: "Puppeteer downloaded Chromium binaries"
+  - pattern: "~/Library/Caches/ms-playwright"
+    description: "Playwright browser binaries (macOS)"
+  - pattern: "~/Library/Caches/ms-playwright-go"
+    description: "Playwright Go browser binaries (macOS)"
+  - pattern: "~/.cache/chrome-devtools-mcp"
+    description: "Chrome DevTools MCP server cache"

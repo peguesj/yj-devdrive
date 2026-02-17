@@ -1,0 +1,15 @@
+name: "Infrastructure as Code"
+description: "Terraform providers, Serverless packaging, and Pulumi state caches"
+severity: "cautious"
+requires: ["terraform"]
+tags: ["dev"]
+enabled: true
+paths:
+  - pattern: "**/.terraform"
+    description: "Terraform provider plugins and module downloads"
+  - pattern: "**/.serverless"
+    description: "Serverless Framework packaging output"
+  - pattern: "**/.pulumi"
+    description: "Pulumi stack state and plugin cache"
+  - pattern: "~/.terraform.d/plugin-cache"
+    description: "Terraform global provider plugin cache"

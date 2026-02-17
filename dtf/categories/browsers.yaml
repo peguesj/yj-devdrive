@@ -1,0 +1,18 @@
+name: "Browsers"
+description: "Web browser caches for Chrome, Safari, Firefox, Edge, and Brave"
+severity: "safe"
+tags: ["app"]
+enabled: true
+paths:
+  - pattern: "~/Library/Caches/Google"
+    description: "Google Chrome cache (HTTP, GPU shader, code)"
+  - pattern: "~/Library/Caches/com.apple.Safari"
+    description: "Safari browser cache"
+  - pattern: "~/Library/Caches/Firefox"
+    description: "Firefox browser cache (macOS)"
+  - pattern: "~/.cache/mozilla"
+    description: "Firefox browser cache (Linux/generic)"
+  - pattern: "~/Library/Caches/Microsoft Edge"
+    description: "Microsoft Edge browser cache"
+  - pattern: "~/Library/Caches/BraveSoftware"
+    description: "Brave browser cache"

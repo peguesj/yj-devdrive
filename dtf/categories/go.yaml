@@ -1,0 +1,15 @@
+name: "Go"
+description: "Go module download cache and build cache"
+severity: "cautious"
+requires: ["go"]
+tags: ["dev"]
+enabled: true
+paths:
+  - pattern: "~/go/pkg/mod/cache"
+    description: "Go module download cache"
+  - pattern: "~/.cache/go-build"
+    description: "Go build cache"
+commands:
+  - command: "go clean -cache -modcache -testcache"
+    check_command: "command -v go"
+    description: "Clear Go build, module, and test caches"

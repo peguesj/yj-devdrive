@@ -1,0 +1,16 @@
+name: "Container Runtimes"
+description: "Docker Desktop VM disk, Lima, Colima, and Podman storage"
+severity: "dangerous"
+tags: ["container"]
+enabled: true
+paths:
+  - pattern: "~/.docker/desktop"
+    description: "Docker Desktop configuration and VM data"
+  - pattern: "~/Library/Containers/com.docker.docker"
+    description: "Docker Desktop macOS container sandbox (VM disk images)"
+  - pattern: "~/.lima"
+    description: "Lima VM instances and disk images"
+  - pattern: "~/.colima"
+    description: "Colima container runtime VM data"
+  - pattern: "~/.local/share/containers"
+    description: "Podman container storage (images, layers, volumes)"
