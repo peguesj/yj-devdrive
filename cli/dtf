@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# =============================================================================
+# dtf - Developer cache cleanup CLI
+# Entrypoint for the DTF (Delete Temp Files) tool from yj-devdrive
+# =============================================================================
+set -uo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+
+# Ensure the package is importable
+export PYTHONPATH="${SCRIPT_DIR}:${PYTHONPATH:-}"
+
+exec python3 -m dtf.cli "$@"

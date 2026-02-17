@@ -1,0 +1,91 @@
+/* DTF + BTAU Textual TUI stylesheet */
+
+Screen {
+    layout: horizontal;
+}
+
+#sidebar {
+    width: 35;
+    dock: left;
+    border-right: solid $accent;
+    padding: 1;
+}
+
+#main {
+    width: 1fr;
+    padding: 1;
+}
+
+#header {
+    dock: top;
+    height: 3;
+    content-align: center middle;
+    background: $surface;
+    border-bottom: solid $accent;
+}
+
+#footer {
+    dock: bottom;
+    height: 3;
+    content-align: center middle;
+    background: $surface;
+    border-top: solid $accent;
+}
+
+.category-item {
+    height: 1;
+    padding: 0 1;
+}
+
+.category-item.--highlight {
+    background: $accent;
+}
+
+.severity-safe {
+    color: $success;
+}
+
+.severity-cautious {
+    color: $warning;
+}
+
+.severity-dangerous {
+    color: $error;
+}
+
+#scan-tree {
+    height: 1fr;
+    border: solid $surface;
+}
+
+#log-panel {
+    height: 10;
+    dock: bottom;
+    border-top: solid $accent;
+    overflow-y: auto;
+}
+
+#progress-bar {
+    height: 1;
+    dock: bottom;
+    margin: 0 1;
+}
+
+.volume-card {
+    height: 5;
+    margin: 1;
+    padding: 1;
+    border: solid $accent;
+}
+
+.volume-card.healthy {
+    border: solid $success;
+}
+
+.volume-card.warning {
+    border: solid $warning;
+}
+
+.volume-card.critical {
+    border: solid $error;
+}
