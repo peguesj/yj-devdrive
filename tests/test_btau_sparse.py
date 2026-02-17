@@ -81,7 +81,7 @@ class TestCreateSparse:
         assert "-size" in args
         assert "10m" in args
         assert "-type" in args
-        assert "UDSP" in args
+        assert "SPARSE" in args
         assert "-fs" in args
         assert "APFS" in args
         assert "-volname" in args

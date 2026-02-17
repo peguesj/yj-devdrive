@@ -1,6 +1,6 @@
 """Sparseimage management -- thin wrapper around hdiutil.
 
-Creates, attaches, detaches, compacts, and inspects UDSP sparseimage
+Creates, attaches, detaches, compacts, and inspects sparse disk image
 files used by BTAU to house the unified 900DEVELOPER mount.
 """
 
@@ -41,7 +41,7 @@ def create_sparse(
     volume_name: str = "900DEVELOPER",
     fs_type: str = "APFS",
 ) -> Path:
-    """Create a new UDSP sparseimage at *path*.
+    """Create a new sparse disk image at *path*.
 
     Parameters
     ----------
@@ -68,7 +68,7 @@ def create_sparse(
     _run_hdiutil([
         "create",
         "-size", f"{size_mb}m",
-        "-type", "UDSP",
+        "-type", "SPARSE",
         "-fs", fs_type,
         "-volname", volume_name,
         str(path),
