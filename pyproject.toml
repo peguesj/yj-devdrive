@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "yj-devdrive"
+version = "1.0.0"
+description = "DTF + BTAU unified tool ecosystem for developer cache cleanup and devdrive management"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Jeremiah Pegues", email = "jeremiah.pegues@gmail.com"},
+]
+dependencies = [
+    "click>=8.1",
+    "textual>=0.40",
+    "pyyaml>=6.0",
+    "jsonschema>=4.20",
+]
+
+[project.optional-dependencies]
+native = [
+    "rumps>=0.4",
+    "pyobjc-framework-Cocoa>=10.0",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-mock>=3.12",
+]
+all = ["yj-devdrive[native,dev]"]
+
+[project.scripts]
+dtf = "dtf.cli:main"
+btau = "btau.cli:main"
+
+[project.entry-points."dtf.categories"]
+builtin = "dtf.categories"
+
+[tool.setuptools.packages.find]
+include = ["dtf*", "btau*", "tui*", "textual_ui*", "native_ui*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "volumes: tests requiring external volumes (deselect with '-m \"not volumes\"')",
+    "slow: slow-running tests",
+]

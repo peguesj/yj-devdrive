@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DTF Category Definition",
+  "description": "Schema for DTF cache category YAML files",
+  "type": "object",
+  "required": ["name", "description", "severity"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Human-readable category name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description of what this category covers"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["safe", "cautious", "dangerous"],
+      "description": "Risk level: safe (always OK), cautious (may need reinstall), dangerous (data loss risk)"
+    },
+    "requires": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Runtime/tool names that must be detected for this category to be active",
+      "default": []
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Tags for filtering (dev, build, app, system, ai, container)",
+      "default": []
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this category is enabled by default"
+    },
+    "paths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pattern"],
+        "additionalProperties": false,
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Glob pattern or literal path. Use ~ for home directory."
+          },
+          "expand_home": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether to expand ~ to the user's home directory"
+          },
+          "description": {
+            "type": "string",
+            "default": "",
+            "description": "What this path contains"
+          }
+        }
+      },
+      "default": []
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["command"],
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "Shell command to execute for cleanup"
+          },
+          "check_command": {
+            "type": "string",
+            "default": "",
+            "description": "Command to verify the tool exists before running"
+          },
+          "description": {
+            "type": "string",
+            "default": "",
+            "description": "What this command does"
+          },
+          "requires_sudo": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether this command needs sudo"
+          }
+        }
+      },
+      "default": []
+    }
+  }
+}
