@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# =============================================================================
+# btau - Backup, Transfer, Archive Utility CLI
+# Entrypoint for BTAU from yj-devdrive
+# =============================================================================
+set -uo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+
+export PYTHONPATH="${SCRIPT_DIR}:${PYTHONPATH:-}"
+
+exec python3 -m btau.cli "$@"

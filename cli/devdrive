@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# =============================================================================
+# devdrive - Unified 900DEVELOPER symlink forest manager
+# Entrypoint for DevDrive operations from yj-devdrive
+# =============================================================================
+set -uo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+
+export PYTHONPATH="${SCRIPT_DIR}:${PYTHONPATH:-}"
+
+# devdrive commands map to btau devdrive subgroup
+exec python3 -m btau.cli devdrive "$@"
