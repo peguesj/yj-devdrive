@@ -80,6 +80,7 @@ class TestRunScan:
 
         mock_load.assert_called_once_with(custom_dir)
 
+    @pytest.mark.slow
     def test_run_scan_integration_with_temp_categories(
         self, yaml_categories_dir: Path
     ):
