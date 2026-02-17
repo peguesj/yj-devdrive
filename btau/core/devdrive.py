@@ -185,6 +185,140 @@ def check_forest_health(mount_point: Path) -> dict[str, Any]:
     }
 
 
+def pick_volume(
+    target_volume: str | None = None,
+    volumes: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Pick the best volume for a new project.
+
+    Priority:
+        1. *target_volume* argument (explicit name)
+        2. ``DEVDRIVE_VOL`` environment variable
+        3. Volume with the most ``free_bytes``
+
+    Parameters
+    ----------
+    target_volume:
+        Force a specific volume by name.  Overrides env var and auto-select.
+    volumes:
+        Pre-fetched volume list.  When ``None``,
+        :func:`btau.core.volumes.find_devdrive_volumes` is called.
+
+    Returns
+    -------
+    dict
+        The chosen volume dict (same schema as ``find_devdrive_volumes()``).
+
+    Raises
+    ------
+    ValueError
+        If no suitable devdrive volume can be found, or *target_volume*
+        does not match any mounted volume.
+    """
+    from btau.core.volumes import find_devdrive_volumes
+
+    if volumes is None:
+        volumes = find_devdrive_volumes()
+
+    if not volumes:
+        raise ValueError("No devdrive volumes are currently mounted")
+
+    # 1. Explicit target_volume argument.
+    preferred = target_volume or os.environ.get("DEVDRIVE_VOL")
+
+    if preferred:
+        for vol in volumes:
+            if vol["name"] == preferred:
+                return vol
+        available = [v["name"] for v in volumes]
+        raise ValueError(
+            f"Volume '{preferred}' not found among devdrive volumes: {', '.join(available)}"
+        )
+
+    # 2. Auto-select: volume with the most free space.
+    return max(volumes, key=lambda v: v.get("free_bytes", 0))
+
+
+def create_project(
+    name: str,
+    target_volume: str | None = None,
+    developer_dir: Path = Path.home() / "Developer",
+    forest_mount: Path = Path("/Volumes/900DEVELOPER"),
+) -> dict[str, Any]:
+    """Create a new project on a devdrive volume with symlinks.
+
+    Steps:
+        1. Pick the target volume via :func:`pick_volume`.
+        2. Create ``<volume>/900DEVELOPER/<name>/`` on the real volume.
+        3. Create symlink ``~/Developer/<name>`` pointing to the real path.
+        4. Create symlink ``/Volumes/900DEVELOPER/<name>`` pointing to the
+           real path (only when *forest_mount* is a mounted directory).
+        5. Return a summary dict.
+
+    Parameters
+    ----------
+    name:
+        The project directory name (e.g. ``"my-app"``).
+    target_volume:
+        Force a specific volume by name (passed through to :func:`pick_volume`).
+    developer_dir:
+        The local developer directory for the convenience symlink.
+    forest_mount:
+        The unified devdrive mount point for the forest symlink.
+
+    Returns
+    -------
+    dict
+        Keys: ``volume``, ``real_path``, ``dev_link``, ``forest_link``,
+        ``free_gb``.
+
+    Raises
+    ------
+    FileExistsError
+        If the project already exists on the target volume, or if a
+        conflicting path exists at the developer symlink location.
+    """
+    vol = pick_volume(target_volume=target_volume)
+
+    devdrive_path = Path(vol["devdrive_path"])
+    real_path = devdrive_path / name
+
+    if real_path.exists():
+        raise FileExistsError(f"Project already exists: {real_path}")
+
+    dev_link = developer_dir / name
+    if dev_link.exists() or dev_link.is_symlink():
+        raise FileExistsError(f"Path already exists: {dev_link}")
+
+    # 1. Create the real project directory on the volume.
+    real_path.mkdir(parents=True)
+    logger.info("Created project directory: %s", real_path)
+
+    # 2. Symlink in ~/Developer.
+    developer_dir.mkdir(parents=True, exist_ok=True)
+    dev_link.symlink_to(real_path)
+    logger.info("Linked %s -> %s", dev_link, real_path)
+
+    # 3. Symlink in the forest mount (if available).
+    forest_link: str | None = None
+    if forest_mount.is_dir():
+        fl = forest_mount / name
+        if not fl.exists() and not fl.is_symlink():
+            fl.symlink_to(real_path)
+            forest_link = str(fl)
+            logger.info("Linked %s -> %s", fl, real_path)
+
+    free_gb = vol.get("free_bytes", 0) / (1024 ** 3)
+
+    return {
+        "volume": vol["name"],
+        "real_path": str(real_path),
+        "dev_link": str(dev_link),
+        "forest_link": forest_link,
+        "free_gb": round(free_gb, 1),
+    }
+
+
 def list_projects(mount_point: Path) -> list[dict[str, Any]]:
     """List all projects visible in the symlink forest with source info.
 

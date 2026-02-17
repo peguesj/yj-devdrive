@@ -15,7 +15,9 @@ import pytest
 from btau.core.devdrive import (
     build_forest,
     check_forest_health,
+    create_project,
     list_projects,
+    pick_volume,
     resolve_conflicts,
 )
 
@@ -24,11 +26,17 @@ from btau.core.devdrive import (
 # Helpers
 # ---------------------------------------------------------------------------
 
-def _make_volumes(tmp_path: Path, layout: dict[str, list[str]]) -> list[dict[str, Any]]:
+def _make_volumes(
+    tmp_path: Path,
+    layout: dict[str, list[str]],
+    free_bytes: dict[str, int] | None = None,
+) -> list[dict[str, Any]]:
     """Create real directories and return volume dicts.
 
     layout: {"LNDA": ["proj-a", "proj-b"], "HAOS": ["proj-c"]}
+    free_bytes: optional per-volume free space, e.g. {"LNDA": 10_000, "HAOS": 50_000}
     """
+    free_bytes = free_bytes or {}
     volumes = []
     for vol_name, projects in layout.items():
         vol_root = tmp_path / "Volumes" / vol_name
@@ -45,6 +53,8 @@ def _make_volumes(tmp_path: Path, layout: dict[str, list[str]]) -> list[dict[str
             "devdrive_path": str(dev_path),
             "projects": projects,
             "has_devdrive": True,
+            "free_bytes": free_bytes.get(vol_name, 0),
+            "total_bytes": 0,
         })
     return volumes
 
@@ -428,3 +438,204 @@ class TestListProjects:
         projects = list_projects(mount)
         names = [p["name"] for p in projects]
         assert names == ["alpha", "middle", "zebra"]
+
+
+# ---------------------------------------------------------------------------
+# pick_volume
+# ---------------------------------------------------------------------------
+
+class TestPickVolume:
+    """Tests for volume selection logic."""
+
+    def test_explicit_target_volume(self, tmp_path: Path):
+        """Explicit target_volume arg takes priority."""
+        volumes = _make_volumes(
+            tmp_path,
+            {"LNDA": ["proj-a"], "HAOS": []},
+            free_bytes={"LNDA": 10_000, "HAOS": 500_000},
+        )
+        vol = pick_volume(target_volume="LNDA", volumes=volumes)
+        assert vol["name"] == "LNDA"
+
+    def test_env_var_fallback(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+        """DEVDRIVE_VOL env var is used when no explicit target."""
+        volumes = _make_volumes(
+            tmp_path,
+            {"LNDA": [], "HAOS": []},
+            free_bytes={"LNDA": 10_000, "HAOS": 500_000},
+        )
+        monkeypatch.setenv("DEVDRIVE_VOL", "LNDA")
+        vol = pick_volume(volumes=volumes)
+        assert vol["name"] == "LNDA"
+
+    def test_auto_select_most_free_space(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+        """Without explicit target or env var, picks the volume with most free space."""
+        monkeypatch.delenv("DEVDRIVE_VOL", raising=False)
+        volumes = _make_volumes(
+            tmp_path,
+            {"LNDA": [], "HAOS": [], "PORTABLE OPS": []},
+            free_bytes={"LNDA": 10_000, "HAOS": 500_000, "PORTABLE OPS": 200_000},
+        )
+        vol = pick_volume(volumes=volumes)
+        assert vol["name"] == "HAOS"
+
+    def test_explicit_overrides_env(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+        """Explicit target_volume takes priority over DEVDRIVE_VOL."""
+        monkeypatch.setenv("DEVDRIVE_VOL", "LNDA")
+        volumes = _make_volumes(
+            tmp_path,
+            {"LNDA": [], "HAOS": []},
+            free_bytes={"LNDA": 10_000, "HAOS": 500_000},
+        )
+        vol = pick_volume(target_volume="HAOS", volumes=volumes)
+        assert vol["name"] == "HAOS"
+
+    def test_raises_on_no_volumes(self):
+        """ValueError when no devdrive volumes are available."""
+        with pytest.raises(ValueError, match="No devdrive volumes"):
+            pick_volume(volumes=[])
+
+    def test_raises_on_unknown_target(self, tmp_path: Path):
+        """ValueError when the requested volume name is not mounted."""
+        volumes = _make_volumes(tmp_path, {"LNDA": []})
+        with pytest.raises(ValueError, match="MISSING"):
+            pick_volume(target_volume="MISSING", volumes=volumes)
+
+    def test_raises_on_unknown_env_var(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+        """ValueError when DEVDRIVE_VOL names a volume that doesn't exist."""
+        monkeypatch.setenv("DEVDRIVE_VOL", "GHOST")
+        volumes = _make_volumes(tmp_path, {"LNDA": []})
+        with pytest.raises(ValueError, match="GHOST"):
+            pick_volume(volumes=volumes)
+
+
+# ---------------------------------------------------------------------------
+# create_project
+# ---------------------------------------------------------------------------
+
+class TestCreateProject:
+    """Tests for project creation with symlinks using mocked filesystem."""
+
+    def _setup_volumes(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+        layout: dict[str, list[str]] | None = None,
+        free_bytes: dict[str, int] | None = None,
+    ) -> list[dict[str, Any]]:
+        """Create volumes and patch pick_volume to use them."""
+        layout = layout or {"HAOS": []}
+        free_bytes = free_bytes or {"HAOS": 100 * 1024 ** 3}
+        volumes = _make_volumes(tmp_path, layout, free_bytes=free_bytes)
+
+        # Patch pick_volume inside devdrive module to use our fake volumes.
+        import btau.core.devdrive as dd_mod
+        original_pick = dd_mod.pick_volume
+
+        def _patched_pick(target_volume=None, volumes_arg=None):
+            return original_pick(target_volume=target_volume, volumes=volumes)
+
+        monkeypatch.setattr(dd_mod, "pick_volume", _patched_pick)
+        return volumes
+
+    def test_creates_directory_and_symlinks(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+        """Project dir and ~/Developer symlink are created."""
+        volumes = self._setup_volumes(tmp_path, monkeypatch)
+        dev_dir = tmp_path / "Developer"
+        forest = tmp_path / "forest"
+        forest.mkdir()
+
+        result = create_project("my-app", developer_dir=dev_dir, forest_mount=forest)
+
+        # Real directory exists on the volume.
+        real = Path(volumes[0]["devdrive_path"]) / "my-app"
+        assert real.is_dir()
+
+        # ~/Developer/my-app is a symlink to the real path.
+        dev_link = dev_dir / "my-app"
+        assert dev_link.is_symlink()
+        assert dev_link.resolve() == real.resolve()
+
+        # Forest link is created.
+        forest_link = forest / "my-app"
+        assert forest_link.is_symlink()
+        assert forest_link.resolve() == real.resolve()
+
+        # Result dict is populated.
+        assert result["volume"] == "HAOS"
+        assert result["real_path"] == str(real)
+        assert result["dev_link"] == str(dev_link)
+        assert result["forest_link"] == str(forest_link)
+        assert isinstance(result["free_gb"], float)
+
+    def test_creates_developer_dir_if_missing(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+        """~/Developer is created automatically if it doesn't exist."""
+        self._setup_volumes(tmp_path, monkeypatch)
+        dev_dir = tmp_path / "Developer"
+        forest = tmp_path / "no-forest"  # doesn't exist, forest_link should be None
+
+        result = create_project("new-proj", developer_dir=dev_dir, forest_mount=forest)
+
+        assert dev_dir.is_dir()
+        assert (dev_dir / "new-proj").is_symlink()
+        assert result["forest_link"] is None
+
+    def test_skips_forest_link_when_not_mounted(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+        """forest_link is None when forest_mount dir doesn't exist."""
+        self._setup_volumes(tmp_path, monkeypatch)
+        dev_dir = tmp_path / "Developer"
+
+        result = create_project(
+            "proj-x",
+            developer_dir=dev_dir,
+            forest_mount=tmp_path / "nonexistent-mount",
+        )
+
+        assert result["forest_link"] is None
+
+    def test_raises_on_existing_project_on_volume(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+        """FileExistsError when the project already exists on the volume."""
+        self._setup_volumes(tmp_path, monkeypatch, layout={"HAOS": ["existing"]})
+        dev_dir = tmp_path / "Developer"
+        forest = tmp_path / "forest"
+        forest.mkdir()
+
+        with pytest.raises(FileExistsError, match="already exists"):
+            create_project("existing", developer_dir=dev_dir, forest_mount=forest)
+
+    def test_raises_on_existing_developer_link(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+        """FileExistsError when ~/Developer/<name> already exists."""
+        self._setup_volumes(tmp_path, monkeypatch)
+        dev_dir = tmp_path / "Developer"
+        dev_dir.mkdir()
+        (dev_dir / "conflict").mkdir()
+
+        with pytest.raises(FileExistsError, match="already exists"):
+            create_project(
+                "conflict",
+                developer_dir=dev_dir,
+                forest_mount=tmp_path / "forest",
+            )
+
+    def test_respects_target_volume(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+        """--vol flag routes to the specified volume."""
+        free = {"LNDA": 10_000, "HAOS": 500_000}
+        volumes = _make_volumes(tmp_path, {"LNDA": [], "HAOS": []}, free_bytes=free)
+
+        import btau.core.devdrive as dd_mod
+        original_pick = dd_mod.pick_volume
+
+        def _patched_pick(target_volume=None, volumes_arg=None):
+            return original_pick(target_volume=target_volume, volumes=volumes)
+
+        monkeypatch.setattr(dd_mod, "pick_volume", _patched_pick)
+
+        dev_dir = tmp_path / "Developer"
+        result = create_project(
+            "routed",
+            target_volume="LNDA",
+            developer_dir=dev_dir,
+            forest_mount=tmp_path / "no-forest",
+        )
+
+        assert result["volume"] == "LNDA"
+        real = Path(volumes[0]["devdrive_path"]) / "routed"
+        assert real.is_dir()

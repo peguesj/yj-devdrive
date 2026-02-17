@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -17,6 +18,7 @@ from btau.core.backup import backup_project, backup_volume, list_backups, verify
 from btau.core.devdrive import (
     build_forest,
     check_forest_health,
+    create_project,
     list_projects,
     rebuild_forest,
 )
@@ -415,6 +417,62 @@ def rebuild(mount_point: str, dry_run: bool, verbose: bool) -> None:
     click.echo(f"  Total projects: {len(projects)}  "
                f"Healthy: {len(health['healthy'])}  "
                f"Broken: {len(health['broken'])}")
+
+
+# ── new ────────────────────────────────────────────────────────────────────
+
+
+@main.command()
+@click.argument("name")
+@click.option("--vol", default=None, help="Force specific volume (e.g. HAOS).")
+@_VERBOSE
+def new(name: str, vol: str | None, verbose: bool) -> None:
+    """Create a new project on the best available devdrive volume."""
+    _setup_logging(verbose)
+
+    try:
+        result = create_project(name, target_volume=vol)
+    except (ValueError, FileExistsError) as exc:
+        click.echo(f"Error: {exc}", err=True)
+        sys.exit(1)
+
+    click.echo(f"Project '{name}' created on {result['volume']}")
+    click.echo(f"  Real path:    {result['real_path']}")
+    click.echo(f"  ~/Developer:  {result['dev_link']}")
+    if result["forest_link"]:
+        click.echo(f"  Forest link:  {result['forest_link']}")
+    click.echo(f"  Free space:   {result['free_gb']} GB remaining")
+
+
+# ── shell ──────────────────────────────────────────────────────────────────
+
+
+@main.command()
+@_VERBOSE
+def shell(verbose: bool) -> None:
+    """Start an interactive shell with devdrive-aware mkdir."""
+    _setup_logging(verbose)
+
+    # Locate the shell integration script relative to this file.
+    cli_dir = Path(__file__).resolve().parent.parent / "cli"
+    shell_script = cli_dir / "devdrive-shell.zsh"
+
+    if not shell_script.exists():
+        click.echo(f"Error: Shell integration not found at {shell_script}", err=True)
+        sys.exit(1)
+
+    # Set PYTHONPATH so the sourced script can import btau.
+    project_root = Path(__file__).resolve().parent.parent
+    env = {**os.environ}
+    existing = env.get("PYTHONPATH", "")
+    env["PYTHONPATH"] = f"{project_root}:{existing}" if existing else str(project_root)
+
+    click.echo("Entering devdrive shell (type 'exit' to return)...")
+    os.execve(
+        "/bin/zsh",
+        ["/bin/zsh", "-i", "-c", f"source {shell_script}; exec /bin/zsh -i"],
+        env,
+    )
 
 
 if __name__ == "__main__":
