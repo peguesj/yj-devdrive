@@ -319,6 +319,169 @@ def create_project(
     }
 
 
+def mount_sparse_to_local(
+    sparse_mount: Path,
+    developer_dir: Path = Path.home() / "Developer",
+) -> dict[str, Any]:
+    """Mode 1: Symlink everything from sparsedrive volume into ~/Developer.
+
+    For each directory in *sparse_mount*, create a symlink in *developer_dir*
+    pointing to it.  Existing real directories in developer_dir are skipped
+    (never overwritten).  Stale symlinks are replaced.
+
+    Returns
+    -------
+    dict
+        ``created``, ``skipped``, ``conflicts``, ``errors`` lists.
+    """
+    sparse_mount = Path(sparse_mount)
+    developer_dir = Path(developer_dir)
+    developer_dir.mkdir(parents=True, exist_ok=True)
+
+    if not sparse_mount.is_dir():
+        raise FileNotFoundError(f"Sparse mount not found: {sparse_mount}")
+
+    created: list[str] = []
+    skipped: list[str] = []
+    conflicts: list[str] = []
+    errors: list[str] = []
+
+    for entry in sorted(sparse_mount.iterdir()):
+        if entry.name.startswith("."):
+            continue
+        if not entry.is_dir():
+            continue
+
+        link = developer_dir / entry.name
+
+        if link.exists() and not link.is_symlink():
+            # Real directory -- don't overwrite.
+            conflicts.append(entry.name)
+            logger.warning("Skipping %s: real directory exists at %s", entry.name, link)
+            continue
+
+        if link.is_symlink():
+            existing_target = link.resolve()
+            if existing_target == entry.resolve():
+                skipped.append(entry.name)
+                continue
+            # Stale symlink -- replace.
+            try:
+                link.unlink()
+            except OSError as exc:
+                errors.append(f"Cannot remove stale link {entry.name}: {exc}")
+                continue
+
+        try:
+            link.symlink_to(entry)
+            created.append(entry.name)
+            logger.info("Linked %s -> %s", link, entry)
+        except OSError as exc:
+            errors.append(f"Failed to link {entry.name}: {exc}")
+
+    return {
+        "created": created,
+        "skipped": skipped,
+        "conflicts": conflicts,
+        "errors": errors,
+    }
+
+
+def mount_local_to_sparse(
+    developer_dir: Path = Path.home() / "Developer",
+    sparse_mount: Path = Path("/Volumes/900DEVELOPER"),
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Mode 2: Move everything from ~/Developer to sparsedrive, leaving symlinks.
+
+    For each *real* directory in *developer_dir*, rsync it to *sparse_mount*,
+    verify data integrity, then replace the original with a symlink.
+
+    Existing symlinks and dotfiles are skipped.
+
+    Returns
+    -------
+    dict
+        ``migrated``, ``skipped``, ``errors`` lists, ``bytes_transferred`` total.
+    """
+    from btau.core.sync import rsync as do_rsync
+    from btau.core.safety import (
+        preflight_check,
+        verify_no_data_loss,
+        write_breadcrumb,
+        remove_breadcrumb,
+    )
+    import shutil
+
+    developer_dir = Path(developer_dir)
+    sparse_mount = Path(sparse_mount)
+
+    if not sparse_mount.is_dir():
+        raise FileNotFoundError(f"Sparse mount not found: {sparse_mount}")
+
+    migrated: list[str] = []
+    skipped: list[str] = []
+    errors: list[str] = []
+    total_bytes = 0
+
+    for entry in sorted(developer_dir.iterdir()):
+        if entry.name.startswith("."):
+            continue
+        if entry.is_symlink():
+            skipped.append(entry.name)
+            continue
+        if not entry.is_dir():
+            continue
+
+        dest = sparse_mount / entry.name
+
+        if dry_run:
+            migrated.append(entry.name)
+            continue
+
+        try:
+            # Preflight check.
+            entry_size = sum(
+                f.stat().st_size for f in entry.rglob("*")
+                if f.is_file() and not f.is_symlink()
+            )
+            if not preflight_check(entry, sparse_mount, entry_size):
+                errors.append(f"{entry.name}: insufficient space on target")
+                continue
+
+            write_breadcrumb(entry, "local_to_sparse", dest)
+
+            dest.mkdir(parents=True, exist_ok=True)
+            result = do_rsync(entry, dest)
+
+            if not result.get("success"):
+                errors.append(f"{entry.name}: rsync failed")
+                continue
+
+            if not verify_no_data_loss(entry, dest):
+                errors.append(f"{entry.name}: verification failed")
+                continue
+
+            # Replace with symlink.
+            shutil.rmtree(entry)
+            entry.symlink_to(dest)
+            remove_breadcrumb(entry)
+
+            migrated.append(entry.name)
+            total_bytes += result.get("bytes_transferred", 0)
+
+        except Exception as exc:
+            errors.append(f"{entry.name}: {exc}")
+            logger.error("Migration failed for %s: %s", entry.name, exc)
+
+    return {
+        "migrated": migrated,
+        "skipped": skipped,
+        "errors": errors,
+        "bytes_transferred": total_bytes,
+    }
+
+
 def list_projects(mount_point: Path) -> list[dict[str, Any]]:
     """List all projects visible in the symlink forest with source info.
 

@@ -13,13 +13,18 @@ from pathlib import Path
 from typing import Any
 
 import click
+import yaml
 
+from btau.core.automove import AutoMoveEngine
 from btau.core.backup import backup_project, backup_volume, list_backups, verify_backup
+from btau.core.config import get_config, load_config, reset_config, save_config, set_config
 from btau.core.devdrive import (
     build_forest,
     check_forest_health,
     create_project,
     list_projects,
+    mount_local_to_sparse,
+    mount_sparse_to_local,
     rebuild_forest,
 )
 from btau.core.manifest import (
@@ -324,21 +329,51 @@ def mount(image: str, dry_run: bool, verbose: bool) -> None:
         mount_point = info.get("mount_point", "")
         click.echo(f"Already mounted at {mount_point}")
 
-    # Build symlink forest.
-    click.echo("Building symlink forest...")
-    devdrive_vols = find_devdrive_volumes()
-    if not dry_run:
-        result = build_forest(Path(mount_point), devdrive_vols)
-        click.echo(
-            f"  Created: {len(result['created'])}  "
-            f"Skipped: {len(result['skipped'])}  "
-            f"Errors: {len(result['errors'])}"
-        )
-        if result["errors"]:
-            for err in result["errors"]:
-                click.echo(f"  ERROR: {err}", err=True)
+    # Dispatch based on mount_mode config.
+    cfg = load_config()
+    mode = cfg.get("mount_mode", "sparse_to_local")
+    dev_dir = Path(cfg.get("developer_dir", str(Path.home() / "Developer")))
+
+    if mode == "local_to_sparse":
+        click.echo(f"Mode: local_to_sparse (~/Developer -> {mount_point})")
+        if not dry_run:
+            result = mount_local_to_sparse(dev_dir, Path(mount_point), dry_run=False)
+            click.echo(
+                f"  Migrated: {len(result['migrated'])}  "
+                f"Skipped: {len(result['skipped'])}  "
+                f"Errors: {len(result['errors'])}"
+            )
+        else:
+            result = mount_local_to_sparse(dev_dir, Path(mount_point), dry_run=True)
+            click.echo(f"(dry run) Would migrate: {len(result['migrated'])} projects")
+    elif mode == "sparse_to_local":
+        click.echo(f"Mode: sparse_to_local ({mount_point} -> ~/Developer)")
+        if not dry_run:
+            result = mount_sparse_to_local(Path(mount_point), dev_dir)
+            click.echo(
+                f"  Created: {len(result['created'])}  "
+                f"Skipped: {len(result['skipped'])}  "
+                f"Conflicts: {len(result['conflicts'])}  "
+                f"Errors: {len(result['errors'])}"
+            )
+        else:
+            click.echo("(dry run -- skipping sparse_to_local)")
     else:
-        click.echo("(dry run -- skipping forest build)")
+        # Default: build forest as before.
+        click.echo("Building symlink forest...")
+        devdrive_vols = find_devdrive_volumes()
+        if not dry_run:
+            result = build_forest(Path(mount_point), devdrive_vols)
+            click.echo(
+                f"  Created: {len(result['created'])}  "
+                f"Skipped: {len(result['skipped'])}  "
+                f"Errors: {len(result['errors'])}"
+            )
+            if result["errors"]:
+                for err in result["errors"]:
+                    click.echo(f"  ERROR: {err}", err=True)
+        else:
+            click.echo("(dry run -- skipping forest build)")
 
 
 # ── unmount ─────────────────────────────────────────────────────────────────
@@ -473,6 +508,96 @@ def shell(verbose: bool) -> None:
         ["/bin/zsh", "-i", "-c", f"source {shell_script}; exec /bin/zsh -i"],
         env,
     )
+
+
+# ── config ─────────────────────────────────────────────────────────────────
+
+
+@main.group()
+def config() -> None:
+    """Manage BTAU configuration."""
+
+
+@config.command("get")
+@click.argument("key")
+def config_get(key: str) -> None:
+    """Get a config value by dot-path key."""
+    try:
+        value = get_config(key)
+        click.echo(value)
+    except KeyError as exc:
+        click.echo(str(exc), err=True)
+        sys.exit(1)
+
+
+@config.command("set")
+@click.argument("key")
+@click.argument("value")
+def config_set(key: str, value: str) -> None:
+    """Set a config value by dot-path key."""
+    set_config(key, value)
+    click.echo(f"{key} = {get_config(key)}")
+
+
+@config.command("show")
+def config_show() -> None:
+    """Print the full configuration as YAML."""
+    cfg = load_config()
+    click.echo(yaml.dump(cfg, default_flow_style=False, sort_keys=False))
+
+
+@config.command("reset")
+def config_reset() -> None:
+    """Reset configuration to defaults."""
+    reset_config()
+    click.echo("Configuration reset to defaults.")
+
+
+# ── auto-move ──────────────────────────────────────────────────────────────
+
+
+@main.command("auto-move")
+@_DRY_RUN
+@click.option("--force", is_flag=True, default=False, help="Execute the plan without confirmation.")
+@_VERBOSE
+def auto_move(dry_run: bool, force: bool, verbose: bool) -> None:
+    """Evaluate and execute auto-move rules for project migration."""
+    _setup_logging(verbose)
+
+    cfg = load_config()
+    if not cfg.get("auto_move", {}).get("enabled") and not force:
+        click.echo("Auto-move is disabled. Enable with: btau config set auto_move.enabled true")
+        return
+
+    engine = AutoMoveEngine.from_config(cfg)
+    proposals = engine.evaluate_rules()
+
+    if not proposals:
+        click.echo("No projects need to be moved.")
+        return
+
+    click.echo(f"Auto-move plan ({len(proposals)} projects):")
+    for p in proposals:
+        d = p.to_dict()
+        click.echo(f"  {d['project_name']:30s}  {d['size_gb']:6.1f} GB  "
+                    f"{d['days_since_access']:5.0f}d old  score={d['score']:.1f}")
+        click.echo(f"    {d['reason']}")
+
+    if dry_run:
+        click.echo("\n(dry run -- no changes made)")
+        return
+
+    if not force:
+        click.confirm("Execute this plan?", abort=True)
+
+    results = engine.execute_plan(proposals)
+    for r in results:
+        status = r["status"]
+        name = r["project"]
+        if status == "success":
+            click.echo(f"  [OK]    {name}")
+        else:
+            click.echo(f"  [FAIL]  {name}: {r.get('error', 'unknown')}", err=True)
 
 
 if __name__ == "__main__":

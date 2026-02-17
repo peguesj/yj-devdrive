@@ -1,0 +1,174 @@
+{
+  "project": "yj-devdrive",
+  "branchName": "ralph/global-mount-configs-and-native-app",
+  "description": "Global drive mounting configurations, auto-migration logic, and native Swift menubar app with settings UI and app icon",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Add config module with YAML-based settings system",
+      "description": "As a developer, I need a persistent config system so that mounting modes, auto-move rules, and app preferences are stored and retrievable.",
+      "acceptanceCriteria": [
+        "Create btau/core/config.py with load_config() and save_config() using atomic_write from safety.py",
+        "Config stored at ~/.config/btau/config.yaml with schema validation",
+        "Default config includes: mount_mode ('sparse_to_local' | 'local_to_sparse'), auto_move.enabled (bool), auto_move.rules (list), app.menubar_extra (bool), app.open_at_login (bool), app.finder_services (bool), app.theme ('system' | 'dark' | 'light')",
+        "get_config(key) and set_config(key, value) helpers with dot-path support (e.g. 'auto_move.rules')",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Implement sparse-to-local mount mode (Mode 1: sparsedrive -> ~/Developer)",
+      "description": "As a developer, I want everything from the sparsedrive volume symlinked into ~/Developer so I have a single local working tree backed by external storage.",
+      "acceptanceCriteria": [
+        "Add mount_sparse_to_local(sparse_mount, developer_dir) to btau/core/devdrive.py",
+        "Scans all directories in sparse_mount (e.g. /Volumes/900DEVELOPER/) and creates symlinks in ~/Developer/ for each",
+        "Handles conflicts: if ~/Developer/foo already exists as a real dir, skip with warning; if stale symlink, replace",
+        "Returns summary dict: created, skipped, conflicts, errors",
+        "CLI command: btau config set mount_mode sparse_to_local && btau mount activates this mode",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Implement local-to-sparse mount mode (Mode 2: ~/Developer -> sparsedrive)",
+      "description": "As a developer, I want everything from ~/Developer moved/synced to the sparseimage volume so my local disk stays lean while projects live on the external drive.",
+      "acceptanceCriteria": [
+        "Add mount_local_to_sparse(developer_dir, sparse_mount) to btau/core/devdrive.py",
+        "For each real directory in ~/Developer: rsync to sparse_mount, verify with safety.verify_no_data_loss, replace original with symlink to sparse location",
+        "Never deletes originals before verification passes (uses breadcrumb system)",
+        "Returns summary dict: migrated, skipped, errors, bytes_transferred",
+        "CLI command: btau config set mount_mode local_to_sparse && btau mount activates this mode",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Implement auto-move engine with size+age rules and disk pressure detection",
+      "description": "As a developer, I want projects automatically moved between local and sparse storage based on configurable rules so disk space is managed without manual intervention.",
+      "acceptanceCriteria": [
+        "Create btau/core/automove.py with AutoMoveEngine class",
+        "Rule types: size_threshold (projects > N GB moved to sparse), age_threshold (projects not accessed in N days moved to sparse), disk_pressure (when local free < threshold, move largest/oldest projects until headroom restored)",
+        "Disk pressure mode: triggered when free space < config threshold (default 10 GB); selects projects by composite score (size_gb * days_since_access) descending; moves projects until free_space > target_headroom (default 25 GB)",
+        "Anti-thrash: won't move a project back within 24h of being moved; skips projects with active git operations (lock files present)",
+        "evaluate_rules() returns a plan (list of proposed moves) without executing; execute_plan() performs the moves with safety verification",
+        "CLI command: btau auto-move --dry-run shows plan; btau auto-move --force executes",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Add config and auto-move CLI commands to btau",
+      "description": "As a developer, I need CLI subcommands to manage config and trigger auto-move from the terminal.",
+      "acceptanceCriteria": [
+        "btau config get <key> - prints config value",
+        "btau config set <key> <value> - sets and saves config value",
+        "btau config show - prints full config as YAML",
+        "btau config reset - resets to defaults",
+        "btau auto-move [--dry-run] [--force] - evaluates and optionally executes auto-move plan",
+        "btau mount reads mount_mode from config and dispatches to correct mode function",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Create Swift package structure and app icon asset catalog",
+      "description": "As a developer, I need the native Swift app scaffolding with an app icon designed in Apple's current iOS style.",
+      "acceptanceCriteria": [
+        "Create swift_app/ directory with Package.swift (macOS 14+, Swift 5.10)",
+        "AppIcon.appiconset with icon in Apple's new rounded-square gradient style: a drive/arrow motif representing data flow between local and external storage",
+        "Icon variants: 16x16, 32x32, 128x128, 256x256, 512x512, 1024x1024 (generate programmatically using CoreGraphics in a Swift script or provide SVG template)",
+        "Dark mode variant: inverted/lighter version for dark menu bars",
+        "Single-color (template) variant: monochrome for NSStatusItem template image",
+        "Contents.json properly configured for all variants",
+        "Package builds with swift build",
+        "Typecheck passes"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": "Icon should feel native to macOS Sequoia / iOS 18 aesthetic - subtle gradient, SF Symbol-compatible weight"
+    },
+    {
+      "id": "US-007",
+      "title": "Implement Swift menubar extra with status display",
+      "description": "As a user, I want a native macOS menubar app that shows devdrive status and provides quick actions.",
+      "acceptanceCriteria": [
+        "MenuBarExtra with template icon showing drive status (green dot = mounted, orange = degraded, red = unmounted)",
+        "Menu sections: Volumes (list with free space), Quick Actions (Mount, Unmount, Rebuild Forest, Run DTF Scan), Auto-Move status",
+        "Clicking a volume shows its projects in a submenu",
+        "Actions shell out to btau/dtf CLI commands via Process",
+        "Status refreshes every 60 seconds via Timer",
+        "Typecheck passes"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-008",
+      "title": "Implement Swift settings window with all preference panes",
+      "description": "As a user, I want a native settings window to configure mounting mode, auto-move rules, appearance, and system integration.",
+      "acceptanceCriteria": [
+        "Settings window using SwiftUI Settings scene with tab navigation",
+        "General tab: Mount mode picker (sparse-to-local / local-to-sparse), default volume selector, developer directory path",
+        "Auto-Move tab: enable/disable toggle, size threshold slider, age threshold slider, disk pressure threshold slider, target headroom slider, anti-thrash cooldown picker",
+        "Appearance tab: theme picker (System/Light/Dark), menubar icon style picker (color/monochrome)",
+        "Integration tab: 'Show in Menu Bar' toggle (controls MenuBarExtra visibility), 'Open at Login' toggle (registers/unregisters LaunchAgent), 'Finder Context Menus' toggle (installs/removes Automator services)",
+        "All settings persist via btau config.yaml (reads/writes via shell to btau config set/get)",
+        "Typecheck passes"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-009",
+      "title": "Implement Open at Login via LaunchAgent and Finder services toggle",
+      "description": "As a user, I want the app to optionally start at login and manage Finder context menu integration.",
+      "acceptanceCriteria": [
+        "Open at Login writes/removes ~/Library/LaunchAgents/com.yj.devdrive.plist with correct keys (Label, ProgramArguments pointing to app bundle, RunAtLoad: true)",
+        "Finder Services toggle calls cli/install-services.sh or removes workflows from ~/Library/Services/",
+        "Both settings sync to btau config.yaml",
+        "Typecheck passes"
+      ],
+      "priority": 9,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-010",
+      "title": "Add comprehensive tests for new modules",
+      "description": "As a developer, I need tests covering config, auto-move, and both mount modes.",
+      "acceptanceCriteria": [
+        "test_btau_config.py: load/save/get/set/reset/dot-path access/schema validation",
+        "test_btau_automove.py: size rule, age rule, disk pressure rule, anti-thrash, evaluate_rules returns correct plan, composite scoring",
+        "test_btau_devdrive.py extended: mount_sparse_to_local, mount_local_to_sparse with mock filesystem",
+        "All tests pass with pytest",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 10,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
