@@ -415,3 +415,7 @@ def rebuild(mount_point: str, dry_run: bool, verbose: bool) -> None:
     click.echo(f"  Total projects: {len(projects)}  "
                f"Healthy: {len(health['healthy'])}  "
                f"Broken: {len(health['broken'])}")
+
+
+if __name__ == "__main__":
+    main()
